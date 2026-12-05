@@ -1,0 +1,16 @@
+/* Variáveis de cor "cor/*" do arquivo Figma. Alterar aqui muda o site inteiro. */
+:root {
+  --amarelo: #ffc412;
+  --amarelo-claro: #fff4cc;
+  --laranja: #f26b0f;
+  --branco: #ffffff;
+  --texto: #2b2118;
+  --cinza: #7a6f66;
+  --borda: #f0e6d6;
+  --fundo: #fffdf7;
+  --erro: #b3261e;
+  --fonte: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad-x: 20px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  color-scheme: light;
+}

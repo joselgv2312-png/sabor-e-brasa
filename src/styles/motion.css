@@ -1,0 +1,26 @@
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pop { from { opacity: .3; transform: scale(1.25); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes pulse { to { opacity: .55; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes bump { 40% { transform: scale(1.05); } }
+@keyframes highlight { 0%, 35% { border-color: var(--laranja); box-shadow: 0 0 0 3px rgb(242 107 15 / .28); } }
+
+.page { animation: rise .28s var(--ease) backwards; }
+.bump { display: inline-block; animation: bump .35s var(--ease); }
+
+/* Entrada progressiva de cartões e blocos */
+.menu-list li, .item-list li, .screen--welcome .screen__inner > * { animation: rise .4s var(--ease) backwards; }
+.menu-list section:nth-child(2) li, .item-list li:nth-child(2), .screen--welcome .screen__inner > :nth-child(2) { animation-delay: 60ms; }
+.menu-list section:nth-child(3) li, .item-list li:nth-child(3), .screen--welcome .screen__inner > :nth-child(3) { animation-delay: 120ms; }
+.menu-list section:nth-child(4) li, .item-list li:nth-child(n+4), .screen--welcome .screen__inner > :nth-child(4) { animation-delay: 180ms; }
+.screen--welcome .screen__inner > :nth-child(n+5) { animation-delay: 240ms; }
+.menu-list li.is-highlighted { animation: highlight 1s ease-out; }
+
+.send__badge { animation: pop-in .4s var(--ease) backwards; }
+.send__badge path { stroke-dasharray: 1; animation: draw .5s .2s var(--ease) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

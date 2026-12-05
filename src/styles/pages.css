@@ -1,0 +1,114 @@
+/* 1. Boas-vindas */
+.screen--welcome { background: var(--amarelo); }
+.screen--welcome .screen__body > .screen__inner { align-items: center; gap: 18px; padding: calc(48px + env(safe-area-inset-top)) var(--pad-x) calc(48px + env(safe-area-inset-bottom)); text-align: center; max-width: 440px; }
+.welcome__logo { display: grid; place-items: center; flex: none; width: 80px; height: 80px; border-radius: 50%; background: var(--laranja); color: var(--texto); }
+.welcome__title { font-size: 34px; font-weight: 700; }
+.welcome__tagline { font-size: 15px; font-weight: 500; }
+.welcome__photo { width: 100%; max-width: 350px; height: clamp(180px, calc(100dvh - 430px), 360px); border-radius: 28px; }
+.welcome__cta.btn { margin-top: auto; }
+.welcome__note { font-size: 12px; }
+
+/* 2. Cardápio */
+.menu-header .screen__inner { display: flex; flex-direction: column; gap: 10px; padding: 20px var(--pad-x); }
+.menu-header h1 { font-size: 22px; font-weight: 700; }
+.status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 500; }
+.status__dot { margin-right: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--texto); }
+.status--closed .status__dot { background: transparent; border: 2px solid var(--texto); }
+.search { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 22px; background: var(--branco); color: var(--cinza); }
+.search:focus-within { outline: 3px solid var(--texto); }
+.search input { flex: 1; min-width: 0; border: 0; padding: 0; outline: 0; background: none; color: var(--texto); font-size: 13px; }
+
+.chips { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: -8px calc(var(--pad-x) * -1); padding: 8px var(--pad-x); overflow-x: auto; background: var(--fundo); scrollbar-width: none; }
+.chip { flex: none; padding: 8px 14px; border-radius: 18px; background: var(--amarelo-claro); font-size: 12px; font-weight: 600; transition: background .2s, color .2s, transform .15s; }
+.chip[aria-pressed='true'] { background: var(--laranja); color: var(--branco); }
+.chip:active { transform: scale(.95); }
+.chip:disabled { opacity: .45; }
+
+.promo { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--laranja); color: var(--branco); transition: transform .18s var(--ease); }
+.promo:active { transform: scale(.99); }
+.promo__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 500; }
+.promo__text strong { font-size: 18px; }
+.promo__photo { width: 84px; height: 84px; border-radius: 16px; }
+.menu-list, .menu-list ul { display: flex; flex-direction: column; gap: 12px; }
+.menu-list li { scroll-margin-top: 62px; }
+
+/* 3. Detalhe do item */
+.screen--product .screen__body > .screen__inner { padding: 0; gap: 0; }
+.product-hero { position: relative; flex: none; }
+.product-hero .photo { width: 100%; height: clamp(200px, 33.2dvh, 280px); }
+.back-floating { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--branco); transition: transform .18s var(--ease); }
+.back-floating:hover { transform: translateX(-2px); }
+.product-details { display: flex; flex-direction: column; gap: 10px; padding: 16px var(--pad-x); }
+.product-details h1 { font-size: 24px; font-weight: 700; }
+.product-details__text { color: var(--cinza); font-size: 13px; }
+
+/* 4. Carrinho */
+.item-list { display: flex; flex-direction: column; gap: 12px; }
+
+/* 5. Finalização */
+#pedido, .address { display: flex; flex-direction: column; gap: 8px; }
+#pedido .options { --gap: 8px; }
+.address { animation: rise .25s var(--ease); }
+
+/* 6. Envio */
+.screen--send { background: var(--branco); }
+.screen--send .screen__body > .screen__inner { align-items: center; gap: 14px; padding: calc(40px + env(safe-area-inset-top)) 24px 0; text-align: center; }
+.send__badge { display: grid; place-items: center; flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--amarelo); }
+.screen--send h1 { font-size: 28px; font-weight: 700; }
+.send__help { color: var(--cinza); font-size: 14px; }
+.preview { width: 100%; padding: 18px; border-radius: 18px; background: var(--amarelo-claro); font-size: 13px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.preview p + p { margin-top: 1.5em; }
+.send__actions { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 14px; width: 100%; margin-top: auto; padding: 10px 0 calc(36px + env(safe-area-inset-bottom)); background: var(--branco); }
+
+/* Tablet */
+@media (min-width: 700px) {
+  .menu-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .menu-list section, .menu-list ul { display: contents; }
+  .screen--menu .screen__footer .btn { max-width: 420px; align-self: center; }
+}
+
+/* Notebook e desktop: o Figma só define o celular; aqui as mesmas peças são redistribuídas. */
+@media (min-width: 900px) {
+  .screen { --col: 560px; }
+  .screen--menu { --col: 920px; }
+  .screen--product { --col: 960px; }
+
+  .screen--welcome .screen__body > .screen__inner {
+    display: grid; max-width: 1040px; padding: 48px 40px; text-align: left;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 64px; row-gap: 18px;
+    align-content: center; justify-items: start;
+    grid-template-areas: 'logo photo' 'title photo' 'tagline photo' 'cta photo' 'note photo';
+  }
+  .welcome__logo { grid-area: logo; }
+  .welcome__title { grid-area: title; font-size: 52px; }
+  .welcome__tagline { grid-area: tagline; font-size: 18px; }
+  .welcome__photo { grid-area: photo; max-width: none; height: min(480px, calc(100dvh - 96px)); align-self: center; }
+  .welcome__cta.btn { grid-area: cta; margin-top: 18px; max-width: 350px; }
+  .welcome__note { grid-area: note; }
+
+  .screen--product .screen__body > .screen__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: start; padding: 32px var(--pad-x); }
+  .product-hero { position: sticky; top: 32px; align-self: start; }
+  .product-hero .photo { height: min(480px, calc(100dvh - 220px)); border-radius: 28px; }
+  .product-details { padding: 0; }
+  .screen--product .screen__footer > .screen__inner { padding-left: calc(50% + 16px); }
+}
+
+@media (max-height: 520px) {
+  .screen { height: auto; min-height: 100dvh; }
+  .screen__body { overflow: visible; }
+}
+
+/* Telas estreitas (320–360px) */
+@media (max-width: 360px) {
+  .item { gap: 8px; padding: 10px; }
+  .item__photo { width: 56px; height: 56px; }
+  .item__info { overflow-wrap: break-word; }
+  .item__info h2 { font-size: 13px; }
+  .item .stepper { padding: 0 6px; }
+}
+
+/* Telas baixas de celular */
+@media (max-width: 899px) and (max-height: 640px) {
+  .screen--welcome .screen__body > .screen__inner { gap: 10px; padding-top: calc(24px + env(safe-area-inset-top)); padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .welcome__photo { height: clamp(150px, calc(100dvh - 370px), 360px); }
+}
